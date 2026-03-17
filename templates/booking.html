@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 500px; margin: auto;">
+    <h1> Νέα Κράτηση</h1>
+    <form method="POST">
+        <label>User ID (π.χ. από 1 έως 5):</label>
+        <input type="number" name="user_id" required placeholder="π.χ. 1">
+        
+        <label>Επιλέξτε Δωμάτιο:</label>
+        <select name="room_id">
+            {% for room in rooms %}
+                <option value="{{ room.room_id }}">{{ room.room_name }}</option>
+            {% endfor %}
+        </select>
+        
+        <label>Ημερομηνία και Ώρα:</label>
+        <input type="datetime-local" name="date_time" required>
+        
+        <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Επιβεβαίωση</button>
+    </form>
+</div>
+{% endblock %}

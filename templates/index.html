@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1> Διαθέσιμα Escape Rooms</h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+    {% for room in rooms %}
+    <div class="card">
+        <h2>{{ room.room_name }}</h2>
+       
+        <p><strong>Δυσκολία:</strong> {{ room.difficulty_level }}/5</p>
+        <p><strong>Διάρκεια:</strong> {{ room.duration_minutes }}'</p>
+        <p><strong>Χωρητικότητα:</strong> έως {{ room.max_players }} άτομα</p> 
+        <p><strong>Τιμή:</strong> {{ room.price }}€</p> 
+        
+        <a href="{{ url_for('booking') }}" class="btn">Κράτηση</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

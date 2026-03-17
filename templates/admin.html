@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1> Πίνακας Ελέγχου Διαχειριστή</h1>
+
+<div class="card">
+    <h3> Συνολικά Έσοδα (Paid)</h3>
+    <h2 style="color: #2af7ac;">{{ revenue.total if revenue.total else 0 }} €</h2>
+</div>
+
+<h3> Πρόγραμμα Κρατήσεων (Schedule View)</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Ώρα</th>
+            <th>Δωμάτιο</th>
+            <th>Χρήστης</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in schedules %}
+        <tr>
+            <td>{{ row.start_time }}</td>
+            <td>{{ row.room_name }}</td>
+            <td>{{ row.username }}</td>
+            <td>
+                <span style=<"
+                    padding: 5px 10px; border-radius: 4px; color: white;
+                    background-color: {{ 'green' if row.booking_status == 'confirmed' else 'red' if row.booking_status == 'cancelled' else 'gray' }};
+                ">
+                    {{ row.booking_status }}
+                </span>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if leaderboard %}
+<h3> Top Players (Leaderboard View)</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Score</th>
+            <th>Result</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in leaderboard %}
+        <tr>
+            <td>{{ row.username }}</td>
+            <td>{{ row.score }}</td>
+            <td>{{ row.game_result }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% endblock %}
